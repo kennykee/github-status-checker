@@ -1,0 +1,21 @@
+{
+  "name": "github_status_checker",
+  "version": "1.0.0",
+  "description": "Github Status Checker",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "curl -f http://localhost:3000 || exit 1"
+  },
+  "author": "Kee Min Fung",
+  "license": "ISC",
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "mysql2": "^3.14.3",
+    "sequelize": "^6.37.7",
+    "sequelize-cli": "^6.6.3"
+  }
+}
