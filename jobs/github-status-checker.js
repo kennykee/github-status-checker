@@ -72,6 +72,6 @@ async function checkGitHubStatus() {
 
 checkGitHubStatus();
 
-setInterval(checkGitHubStatus, parseInt(process.env.GITHUB_CHECK_INTERVAL));
+setInterval(checkGitHubStatus, parseInt(process.env.GITHUB_CHECK_INTERVAL) * 1000);
 
-console.log(`GitHub Status Service started, checking every {GITHUB_CHECK_INTERVAL} ms`);
+console.log(`GitHub Status Service started, checking every ${process.env.GITHUB_CHECK_INTERVAL} seconds`);

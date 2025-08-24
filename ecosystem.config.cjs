@@ -1,4 +1,4 @@
-export default {
+module.exports = {
   apps: [
     {
       name: "github-status-checker",
@@ -8,7 +8,7 @@ export default {
       exec_mode: "fork",
       watch: false,
       autorestart: true,
-      max_memory_restart: "1G",
+      max_memory_restart: "500M",
       env: {
         NODE_ENV: "production",
         PORT: 3000,

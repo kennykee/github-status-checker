@@ -2,21 +2,38 @@ import dotenv from "dotenv";
 import express from "express";
 import path from "path";
 import sequelize from "./config/database.js";
+import Status from "./models/Status.js";
 
 dotenv.config();
 
-const { sequelize, User } = require("./models/Status.js");
+const app = express();
+const PORT = parseInt(process.env.PORT || "3000", 10);
 
-app.use(express.static(path.join(__dirname, "public")));
+sequelize
+  .authenticate()
+  .then(() => console.log("Database connected"))
+  .catch((err) => console.error("Unable to connect to the database:", err));
 
+app.set("trust proxy", true);
+app.use(express.static(path.join(process.cwd(), "public")));
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// controller - base page
 app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "views", "index.html"));
+  res.sendFile(path.join(process.cwd(), "views", "index.html"));
 });
 
+// controller - retrieve record
+app.get("/", (req, res) => {
+  res.sendFile(path.join(process.cwd(), "views", "index.html"));
+});
+
+// controller - download record
 app.get("/download", (req, res) => {
-  res.sendFile(path.join(__dirname, "views", "index.html"));
+  res.sendFile(path.join(process.cwd(), "views", "index.html"));
 });
 
-app.listen(port, () => {
-  console.log(`App running at http://localhost:${port}`);
+app.listen(PORT, () => {
+  console.log(`Server is running on http://localhost:${PORT}`);
 });
