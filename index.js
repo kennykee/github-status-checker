@@ -1,6 +1,7 @@
 import dotenv from "dotenv";
 import express from "express";
 import path from "path";
+import { Op } from "sequelize";
 import sequelize from "./config/database.js";
 import Status from "./models/Status.js";
 
@@ -14,7 +15,6 @@ sequelize
   .then(() => console.log("Database connected"))
   .catch((err) => console.error("Unable to connect to the database:", err));
 
-app.set("trust proxy", true);
 app.use(express.static(path.join(process.cwd(), "public")));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -24,14 +24,19 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(process.cwd(), "views", "index.html"));
 });
 
-// controller - retrieve record
-app.get("/", (req, res) => {
-  res.sendFile(path.join(process.cwd(), "views", "index.html"));
-});
+// controller - retrieve latest results as per requirements
+app.get("/record", async (req, res) => {
+  try {
+    const statuses = await Status.findOne({
+      attributes: ["id", "description", "indicator", "componentStatuses", "incidents", "maintenances", "createdAt"],
+      order: [["createdAt", "DESC"]],
+    });
 
-// controller - download record
-app.get("/download", (req, res) => {
-  res.sendFile(path.join(process.cwd(), "views", "index.html"));
+    res.json(statuses);
+  } catch (error) {
+    res.status(500).json({ message: "Internal server error" });
+    console.error(error);
+  }
 });
 
 app.listen(PORT, () => {
