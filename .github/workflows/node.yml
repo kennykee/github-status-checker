@@ -20,7 +20,7 @@ jobs:
 
       - name: Deploy files to server
         run: |
-          rsync -avz --delete --exclude=".git" ./ "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }}:/var/www/html-githubstatus.kennykee.com/"
+          rsync -avz --delete --exclude=".git" --exclude=".env" ./ "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }}:/var/www/html-githubstatus.kennykee.com/"
 
       - name: Fix ownership and permissions on server
         run: |
