@@ -2,39 +2,75 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>My Express App</title>
+    <title>Github Status Checker by KennyKee.com</title>
     <link rel="stylesheet" href="/common.css" />
   </head>
   <body>
     <div class="header-container">
-      <h3>Github Status Checker by KennyKee.com</h3>
-      <button class="primary" id="download-report">Download Report</button>
+      <h2 class="text-left">Github Status Checker by KennyKee.com</h2>
+      <div class="button-row">
+        <label for="from-date">From: </label> <input type="datetime-local" id="from-date" class="date-picker" />
+        <label for="from-date">To: </label> <input type="datetime-local" id="to-date" class="date-picker" />
+        <button class="primary" id="apply-filter">Apply Filter</button>
+        <button class="primary" id="download-report">Download CSV Report</button>
+      </div>
     </div>
-    <table>
+    <table class="table">
       <thead>
         <tr>
-          <th>Name</th>
-          <th>Email</th>
-          <th>Role</th>
+          <th>Date Time</th>
+          <th>Description</th>
+          <th>Indicator</th>
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td>Kenny Kee</td>
-          <td>kenny@example.com</td>
-          <td>Developer</td>
-        </tr>
-        <tr>
-          <td>Jane Doe</td>
-          <td>jane@example.com</td>
-          <td>Designer</td>
-        </tr>
-        <tr>
-          <td>John Smith</td>
-          <td>john@example.com</td>
-          <td>Manager</td>
-        </tr>
+        <td id="main-status-datetime"><i>Loading...</i></td>
+        <td id="main-status-description"><i>Loading...</i></td>
+        <td id="main-status-indicator"><i>Loading...</i></td>
       </tbody>
+    </table>
+
+    <table class="table" id="component-statuses-table">
+      <thead>
+        <tr>
+          <th colspan="4" class="yellow-header">Component Statuses</th>
+        </tr>
+        <tr>
+          <th class="header-field">Name</th>
+          <th class="header-field">Status</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <table class="table" id="incidents-table">
+      <thead>
+        <tr>
+          <th colspan="4" class="yellow-header">Incidents</th>
+        </tr>
+        <tr>
+          <th class="header-field">Date Time</th>
+          <th class="header-field">Name</th>
+          <th class="header-field">Status</th>
+          <th class="header-field">Impact</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <table class="table" id="maintenances-table">
+      <thead>
+        <tr>
+          <th colspan="4" class="yellow-header">Maintenances</th>
+        </tr>
+        <tr>
+          <th class="header-field">Date Time</th>
+          <th class="header-field">Name</th>
+          <th class="header-field">Status</th>
+          <th class="header-field">Impact</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
     </table>
 
     <script src="/jquery-3.7.1.min.js"></script>

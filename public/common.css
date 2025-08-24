@@ -4,13 +4,21 @@ body {
   text-align: center;
   padding: 40px;
 }
+.text-left {
+  text-align: left;
+}
 .header-container {
-  display: flex;
-  justify-content: space-between;
   width: 90%;
   margin: 0 auto;
+  text-align: left;
 }
-table {
+.button-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+.table {
   border-collapse: collapse;
   width: 90%;
   margin: 20px auto;
@@ -20,29 +28,34 @@ table {
   border-radius: 6px;
   overflow: hidden;
 }
-
-/* Table header */
-table thead {
+.table .yellow-header {
+  background-color: yellow;
+  color: black;
+}
+.table thead {
   background-color: #2c7be5;
   color: white;
 }
 
-table th,
-table td {
+.table th,
+.table td {
   padding: 12px 20px;
   text-align: left;
 }
 
-table tbody tr:nth-child(even) {
+.table tbody tr:nth-child(even) {
   background-color: #f4f6f9;
 }
 
-table tbody tr:hover {
+.table tbody tr:hover {
   background-color: #e6f0ff;
   cursor: pointer;
 }
 
-/* Primary button */
+.header-field {
+  cursor: pointer;
+}
+
 button.primary {
   background-color: #2c7be5;
   color: #fff;
@@ -71,4 +84,24 @@ button.primary:active {
 button.primary:focus {
   outline: none;
   box-shadow: 0 0 0 3px rgba(44, 123, 229, 0.4);
+}
+
+.date-picker {
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  transition: all 0.2s ease;
+  background-color: white;
+}
+
+.date-picker:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 5px rgba(74, 144, 226, 0.5);
+  background-color: #fff;
+}
+
+.date-picker:hover {
+  border-color: #999;
 }
