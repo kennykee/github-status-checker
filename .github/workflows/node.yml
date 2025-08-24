@@ -26,6 +26,10 @@ jobs:
         run: |
           ssh "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }}" "chown -R www-data:www-data /var/www/html-githubstatus.kennykee.com && find /var/www/html-githubstatus.kennykee.com -type d -exec chmod 755 {} \; && find /var/www/html-githubstatus.kennykee.com -type f -exec chmod 644 {} \;"
 
+      - name: Run Sequelize migrations
+        run: |
+          ssh "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }}" "cd /var/www/html-githubstatus.kennykee.com && sudo -u www-data bash -c 'npx sequelize db:migrate'"
+
       - name: Install dependencies and start application on server
         run: |
           ssh "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }}" "sudo -u www-data bash -c 'cd /var/www/html-githubstatus.kennykee.com && npm install && pm2 start ecosystem.config.cjs --env production || pm2 restart all && pm2 save'"
