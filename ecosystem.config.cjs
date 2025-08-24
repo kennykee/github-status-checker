@@ -11,7 +11,7 @@ module.exports = {
       max_memory_restart: "500M",
       env: {
         NODE_ENV: "production",
-        PORT: 3000,
+        PORT: 4000,
       },
       log_date_format: "YYYY-MM-DD HH:mm Z",
       error_file: "./logs/error.log",
@@ -29,7 +29,6 @@ module.exports = {
       max_memory_restart: "200M",
       env: {
         NODE_ENV: "production",
-        PORT: 3000,
       },
       log_date_format: "YYYY-MM-DD HH:mm Z",
       error_file: "./logs/job-error.log",

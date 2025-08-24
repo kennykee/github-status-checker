@@ -8,7 +8,7 @@ import Status from "./models/Status.js";
 dotenv.config();
 
 const app = express();
-const PORT = parseInt(process.env.PORT || "3000", 10);
+const PORT = parseInt(process.env.PORT || "4000", 10);
 
 sequelize
   .authenticate()
@@ -42,3 +42,5 @@ app.get("/record", async (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
 });
+
+export default app;
