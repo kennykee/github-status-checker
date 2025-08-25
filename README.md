@@ -1,22 +1,23 @@
-# GitHub Status Checker
+# 🔄 GitHub Status Checker by KennyKee.com
 
-A simple Node.js app by **Kenny Kee** to monitor GitHub repository status.
+A simple app by **Kenny Kee** built with express.js to monitor GitHub repository status.
+
+- **GitHub Link:** [GitHub Status Checker](https://github.com/kennykee/github-status-checker)
+- **Demo:** [githubstatus.kennykee.com](https://githubstatus.kennykee.com/)
+
+![Game Screenshot](./assets/images/MSS_5.png) <!-- Replace with actual path or GitHub-hosted URL -->
 
 ## Features
 
-- Fetches GitHub repository information
-- Stores status data in a database using Sequelize
-- Provides a simple API to query repository status
-
----
+- Fetches GitHub repository status via githubstatus.com API via a polling daemon.
+- Stores status data in a database using Sequelize.
+- Provides a simple webpage to display repository status.
 
 ## Prerequisites
 
 - Node.js v22+
 - npm
 - MySQL database
-
----
 
 ## Installation
 
@@ -55,7 +56,7 @@ npm run start
 
 ## Usage
 
-- Navigate to http://localhost:3000 to view the app
+- Navigate to http://localhost:4000 to view the app
 
 ---
 
