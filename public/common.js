@@ -106,6 +106,8 @@ const getRecords = async (fromDate, toDate) => {
 };
 
 const downloadCSV = () => {
+  alert("To be implemented - Download CSV Report");
+  return;
   const table = document.getElementById("myTable");
   let csv = [];
 
