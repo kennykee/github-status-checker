@@ -17,7 +17,11 @@ $(function () {
   });
 
   $(".table").on("click", ".header-field", function () {
-    //TODO: sort table
+    const sortType = $(this).data("field");
+    const sortOrder = $(this).closest(".table").data("order") === "asc" ? "desc" : "asc";
+    $(this).closest(".table").data("sort", sortType);
+    $(this).closest(".table").data("order", sortOrder);
+    getRecords($("#from-date").val(), $("#to-date").val());
   });
 
   //Init
@@ -48,6 +52,15 @@ const getRecords = async (fromDate, toDate) => {
     const componentStatuses = JSON.parse(data.componentStatuses);
     const tbody = $("#component-statuses-table tbody");
     tbody.empty();
+    const sortType = $("#component-statuses-table").data("sort");
+    if (sortType) {
+      const sortOrder = $("#component-statuses-table").data("order") || "asc";
+      componentStatuses.sort((a, b) => {
+        if (a[sortType] < b[sortType]) return sortOrder === "asc" ? -1 : 1;
+        if (a[sortType] > b[sortType]) return sortOrder === "asc" ? 1 : -1;
+        return 0;
+      });
+    }
     componentStatuses.forEach((component) => {
       const row = `<tr>
         <td>${component.name}</td>
@@ -65,6 +78,15 @@ const getRecords = async (fromDate, toDate) => {
     });
     const incidentsTbody = $("#incidents-table tbody");
     incidentsTbody.empty();
+    const sortTypeIncidents = $("#incidents-table").data("sort");
+    if (sortTypeIncidents) {
+      const sortOrder = $("#incidents-table").data("order") || "asc";
+      incidents.sort((a, b) => {
+        if (a[sortTypeIncidents] < b[sortTypeIncidents]) return sortOrder === "asc" ? -1 : 1;
+        if (a[sortTypeIncidents] > b[sortTypeIncidents]) return sortOrder === "asc" ? 1 : -1;
+        return 0;
+      });
+    }
     incidents.forEach((incident) => {
       const row = `<tr>
         <td>${new Date(incident.created_at).toLocaleString()}</td>  
@@ -87,6 +109,15 @@ const getRecords = async (fromDate, toDate) => {
     });
     const maintenancesTbody = $("#maintenances-table tbody");
     maintenancesTbody.empty();
+    const sortTypeMaintenances = $("#maintenances-table").data("sort");
+    if (sortTypeMaintenances) {
+      const sortOrder = $("#maintenances-table").data("order") || "asc";
+      maintenances.sort((a, b) => {
+        if (a[sortTypeMaintenances] < b[sortTypeMaintenances]) return sortOrder === "asc" ? -1 : 1;
+        if (a[sortTypeMaintenances] > b[sortTypeMaintenances]) return sortOrder === "asc" ? 1 : -1;
+        return 0;
+      });
+    }
     maintenances.forEach((maintenance) => {
       const row = `<tr>
         <td>${new Date(maintenance.created_at).toLocaleString()}</td>  
@@ -106,30 +137,48 @@ const getRecords = async (fromDate, toDate) => {
 };
 
 const downloadCSV = () => {
-  alert("To be implemented - Download CSV Report");
-  return;
-  const table = document.getElementById("myTable");
-  let csv = [];
+  const tableIds = ["main-status-table", "component-statuses-table", "incidents-table", "maintenances-table"];
+  let csvContent = "";
 
-  for (let row of table.rows) {
-    let cols = [];
-    for (let cell of row.cells) {
-      // Escape quotes in cell values
-      let text = cell.innerText.replace(/"/g, '""');
-      cols.push(`"${text}"`);
-    }
-    csv.push(cols.join(","));
-  }
+  $.each(tableIds, function (idx, tableId) {
+    const $table = $("#" + tableId);
+    if ($table.length === 0) return;
 
-  const blob = new Blob([csv.join("\n")], { type: "text/csv" });
-  const url = URL.createObjectURL(blob);
+    // Header
+    csvContent += `"${tableId.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())}"\n`;
 
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "table.csv";
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+    // Get headers
+    const headers = $table
+      .find("thead th")
+      .map(function () {
+        return '"' + $(this).text().replace(/"/g, '""') + '"';
+      })
+      .get(); // .get() converts jQuery object to array
+    csvContent += headers.join(",") + "\n";
+
+    // Get rows
+    $table.find("tbody tr").each(function () {
+      const cells = $(this)
+        .find("td")
+        .map(function () {
+          return '"' + $(this).text().replace(/"/g, '""') + '"';
+        })
+        .get();
+      csvContent += cells.join(",") + "\n";
+    });
+
+    // Add a blank line between tables
+    if (idx < tableIds.length - 1) csvContent += "\n";
+  });
+
+  const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+  const link = $("<a></a>") // create jQuery link
+    .attr("href", URL.createObjectURL(blob))
+    .attr("download", `github_status_report_${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}.csv`)
+    .appendTo("body");
+
+  link[0].click(); // native click
+  link.remove();
 };
 
 function formatDateTimeLocal(date) {
