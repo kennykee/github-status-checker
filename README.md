@@ -7,7 +7,7 @@ A simple app by **Kenny Kee** built with express.js to monitor GitHub repository
 
 ![Game Screenshot](./public/images/screenshot.jpg)
 
-## Features
+## ✔️ Features
 
 - Fetches GitHub repository status via githubstatus.com API via a polling daemon.
 - Stores status data in a database using Sequelize.
@@ -16,12 +16,16 @@ A simple app by **Kenny Kee** built with express.js to monitor GitHub repository
 ## 📦 Built With
 
 - Node.js v22+
+- Express.js
 - npm
 - MySQL database
 - JavaScript
 - CSS
 
-## Installation
+## 👍 Choice of Technology:
+Node.js with Express was selected over Python Flask to unify frontend and backend development in JavaScript, reducing context switching and speeding up delivery. This approach maximizes efficiency and business value while keeping the tech stack lean.
+
+## 🔧 Installation
 
 1. **Clone the repository**
 
@@ -48,15 +52,16 @@ npx sequelize db:migrate
 npm run start
 ```
 
-## Configuration
+## ⚙️ Configuration
 
-- Update your database settings in `.env`
+Update your database settings in `.env`
 
-## Usage
+## 🌐 Usage
 
-- Navigate to http://localhost:4000 to view the app
+Navigate to http://localhost:4000 to view the app
 
-## License
+## 🧾 License
 
 This project is licensed under the MIT License.  
 See the [`LICENSE`](./LICENSE) file for full details.
+
