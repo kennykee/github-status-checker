@@ -34,6 +34,5 @@ jobs:
         run: |
           ssh "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }}" "cd /var/www/html-githubstatus.kennykee.com && sudo -u www-data bash -c 'npx sequelize db:migrate'"
 
-      - name: Start application with PM2
-        run: |
-          ssh "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }}" "cd /var/www/html-githubstatus.kennykee.com && sudo -u www-data bash -c 'pm2 start ecosystem.config.cjs --env production || pm2 restart all && pm2 save'"
+      - name: Start or restart application with PM2
+        run: ssh "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_IP }}" "cd /var/www/html-githubstatus.kennykee.com && sudo -u www-data pm2 start ecosystem.config.cjs --env production --update-env || sudo -u www-data pm2 restart github-status-checker github-status-checker-job --update-env && sudo -u www-data pm2 save"
