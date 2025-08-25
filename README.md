@@ -1,11 +1,11 @@
 # 🔄 GitHub Status Checker by KennyKee.com
 
-A simple app by **Kenny Kee** built with express.js to monitor GitHub repository status.
+A simple app by **Kenny Kee** built with express.js to monitor GitHub repository status. Hosted on Digital Ocean with PM2 and deployed via GitHub Actions. Developed using modern JavaScript (ES6) with jQuery, leveraging smart development workflows to enhance code quality and efficiency.
 
 - **GitHub Link:** [GitHub Status Checker](https://github.com/kennykee/github-status-checker)
 - **Demo:** [githubstatus.kennykee.com](https://githubstatus.kennykee.com/)
 
-![Game Screenshot](./public/images/screenshot.jpg) 
+![Game Screenshot](./public/images/screenshot.jpg)
 
 ## Features
 
@@ -18,6 +18,8 @@ A simple app by **Kenny Kee** built with express.js to monitor GitHub repository
 - Node.js v22+
 - npm
 - MySQL database
+- JavaScript
+- CSS
 
 ## Installation
 
@@ -46,21 +48,15 @@ npx sequelize db:migrate
 npm run start
 ```
 
----
-
 ## Configuration
 
 - Update your database settings in `.env`
-
----
 
 ## Usage
 
 - Navigate to http://localhost:4000 to view the app
 
----
-
 ## License
 
-MIT © Kenny Kee
-
+This project is licensed under the MIT License.  
+See the [`LICENSE`](./LICENSE) file for full details.
