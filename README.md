@@ -5,7 +5,7 @@ A simple app by **Kenny Kee** built with express.js to monitor GitHub repository
 - **GitHub Link:** [GitHub Status Checker](https://github.com/kennykee/github-status-checker)
 - **Demo:** [githubstatus.kennykee.com](https://githubstatus.kennykee.com/)
 
-![Game Screenshot](./public/images/MSS_5.png)
+![Game Screenshot](./public/images/screenshot.jpg) 
 
 ## Features
 
@@ -63,3 +63,4 @@ npm run start
 ## License
 
 MIT © Kenny Kee
+
