@@ -12,10 +12,10 @@
         <label for="from-date">From: </label> <input type="datetime-local" id="from-date" class="date-picker" />
         <label for="from-date">To: </label> <input type="datetime-local" id="to-date" class="date-picker" />
         <button class="primary" id="apply-filter">Apply Filter</button>
-        <button class="primary" id="download-report" style="display: none">Download CSV Report</button>
+        <button class="primary" id="download-report">Download CSV Report</button>
       </div>
     </div>
-    <table class="table">
+    <table class="table" id="main-status-table">
       <thead>
         <tr>
           <th>Date Time</th>
@@ -36,8 +36,8 @@
           <th colspan="4" class="yellow-header">Component Statuses</th>
         </tr>
         <tr>
-          <th class="header-field">Name</th>
-          <th class="header-field">Status</th>
+          <th class="header-field" data-field="name">Name</th>
+          <th class="header-field" data-field="status">Status</th>
         </tr>
       </thead>
       <tbody></tbody>
@@ -49,10 +49,10 @@
           <th colspan="4" class="yellow-header">Incidents</th>
         </tr>
         <tr>
-          <th class="header-field">Date Time</th>
-          <th class="header-field">Name</th>
-          <th class="header-field">Status</th>
-          <th class="header-field">Impact</th>
+          <th class="header-field" data-field="created_at">Date Time</th>
+          <th class="header-field" data-field="name">Name</th>
+          <th class="header-field" data-field="status">Status</th>
+          <th class="header-field" data-field="impact">Impact</th>
         </tr>
       </thead>
       <tbody></tbody>
@@ -64,10 +64,10 @@
           <th colspan="4" class="yellow-header">Maintenances</th>
         </tr>
         <tr>
-          <th class="header-field">Date Time</th>
-          <th class="header-field">Name</th>
-          <th class="header-field">Status</th>
-          <th class="header-field">Impact</th>
+          <th class="header-field" data-field="created_at">Date Time</th>
+          <th class="header-field" data-field="name">Name</th>
+          <th class="header-field" data-field="status">Status</th>
+          <th class="header-field" data-field="impact">Impact</th>
         </tr>
       </thead>
       <tbody></tbody>
