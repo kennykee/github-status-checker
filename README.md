@@ -4,7 +4,7 @@ A simple app by **Kenny Kee** built with express.js to monitor GitHub repository
 
 - **GitHub Link:** [GitHub Status Checker](https://github.com/kennykee/github-status-checker)
 - **Demo:** [githubstatus.kennykee.com](https://githubstatus.kennykee.com/)
-  
+
 ![Game Screenshot](./public/images/screenshot.jpg) 
 
 ## Features
@@ -13,7 +13,7 @@ A simple app by **Kenny Kee** built with express.js to monitor GitHub repository
 - Stores status data in a database using Sequelize.
 - Provides a simple webpage to display repository status.
 
-## Prerequisites
+## 📦 Built With
 
 - Node.js v22+
 - npm
